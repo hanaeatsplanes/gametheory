@@ -3,8 +3,8 @@ import { Elysia, t } from 'elysia'
 const app = new Elysia({
     prefix: 'api',
 })
-    .get('/api', () => 'hi')
-    .post('/api', ({ body }) => body, {
+    .get('/', () => 'hi')
+    .post('/', ({ body }) => body, {
         body: t.Object({
             name: t.String()
         })

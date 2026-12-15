@@ -4,12 +4,14 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro bun"
   },
   "dependencies": {
+    "@astrojs/vercel": "^12.0.1",
     "astro": "^7.5.1",
+    "bun": "^1.4.5",
     "elysia": "^1.4.32"
   }
 }
