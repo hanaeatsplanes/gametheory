@@ -3,7 +3,7 @@ import { Elysia, t } from "elysia";
 const app = new Elysia({
 	prefix: "api",
 })
-	.get("/", () => "hi")
+	.get("/", () => Date.now().toString())
 	.post("/", ({ body }) => body, {
 		body: t.Object({
 			name: t.String(),
