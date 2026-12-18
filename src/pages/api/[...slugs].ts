@@ -2,13 +2,7 @@ import { Elysia, t } from "elysia";
 
 const app = new Elysia({
 	prefix: "api",
-})
-	.get("/", () => "hi")
-	.post("/", ({ body }) => body, {
-		body: t.Object({
-			name: t.String(),
-		}),
-	});
+}).get("/4x4", () => "hi");
 
 const handle = ({ request }: { request: Request }) => app.handle(request);
 
