@@ -17,7 +17,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "bun": "^1.4.5",
-    "elysia": "^1.4.32",
+    "elysia": "^1.4.33",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
