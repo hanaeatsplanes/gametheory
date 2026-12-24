@@ -31,3 +31,4 @@ bun-debug.log*
 *.iml
 *.ipr
 *.iws
+.vercel
