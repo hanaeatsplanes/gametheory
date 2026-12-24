@@ -1,5 +1,6 @@
 ---
-import "../styles/globals.css";
+import '../styles/globals.css'
+import FadeIn from '../components/FadeIn.astro'
 ---
 
 <html lang="en">
@@ -9,12 +10,23 @@ import "../styles/globals.css";
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>gametheory</title>
 	</head>
 	<body>
-		<div class="">
-			human beings to a mog
-			what's a mog tuah rizz
-		</div>
+		<section>
+			<FadeIn><h1>human beings to a mog</h1></FadeIn>
+			<FadeIn delay={80}><p>what's a mog tuah rizz</p></FadeIn>
+			<FadeIn delay={160}><p>hi</p></FadeIn>
+		</section>
+		<section>
+			<FadeIn><h1>othello is a fair game</h1></FadeIn>
+			<FadeIn delay={80}><p>as long as i say it is</p></FadeIn>
+			<FadeIn delay={160}><p>hiii</p></FadeIn>
+		</section>
+		<section>
+			<FadeIn><h1>maybe this text is bigger</h1></FadeIn>
+			<FadeIn delay={80}><p>the possibility exists</p></FadeIn>
+			<FadeIn delay={160}><p>ok bye</p></FadeIn>
+		</section>
 	</body>
 </html>
