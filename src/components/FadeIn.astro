@@ -14,6 +14,13 @@ const {delay = 0} = Astro.props;
         opacity: 1;
         transform: translateY(0);
     }
+    @media (prefers-reduced-motion: reduce) {
+        .fade-section {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
 </style>
 <script>
     const setupobs = () => {

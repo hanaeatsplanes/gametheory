@@ -112,6 +112,17 @@ const discdelay = (2 * (size - 1) * 60) - 50; // ms
             filter: brightness(1.0);
         }
     }
+    @media (prefers-reduced-motion: reduce) {
+        :global(.is-visible) .cell {
+            animation: none;
+        }
+        :global(.is-visible) .cell:has(.disc) {
+            animation: none;
+        }   
+        :global(.is-visible) .disc {
+            animation: none;
+        }
+    }
 </style>
 
 <div class="board" style={`--size: ${size}; --discdelay: ${discdelay}ms;`}>
