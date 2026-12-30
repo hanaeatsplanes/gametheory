@@ -4,6 +4,7 @@
 	--muted-text: #c2bcc2;
 	--text: #ece6df;
 	--accent: #20fc8f;
+	--muted-accent: #20fc8e7e;
 }
 
 body {
@@ -15,4 +16,8 @@ body {
 	margin: auto;
 	max-width: 65ch;
 	padding: 2rem 1rem;
+}
+
+section {
+	min-height: 100vh;
 }

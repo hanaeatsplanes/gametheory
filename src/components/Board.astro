@@ -1,0 +1,116 @@
+---
+interface Props {
+    size?: number;
+}
+const {size = 4} = Astro.props;
+const cells = Array.from({length: size}, () => Array.from({length: size}, () => 0));
+cells[size / 2 - 1][size / 2 - 1] = 1;
+cells[size / 2 - 1][size / 2] = 2;
+cells[size / 2][size / 2 - 1] = 2;
+cells[size / 2][size / 2] = 1;
+const discdelay = (2 * (size - 1) * 60) - 50; // ms
+---
+<style>
+    .board {
+        display: grid;
+        background: var(--background);
+        grid-template-columns: repeat(var(--size), 1fr);
+        width: 100%;
+        gap: 4px;
+    }
+    .cell {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        background: var(--muted-accent);
+        perspective: 400px; /* for the flip anim */
+    }
+    :global(.is-visible) .cell {
+        animation: scopacity 400ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+        animation-delay: var(--d);
+    }
+    .disc {
+        width: 80%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        position: relative;
+        transform-style: preserve-3d;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+    .face {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        backface-visibility: hidden;
+    }
+    .face::before {
+        content: "";
+        position: absolute;
+        inset: 15%;
+        border-radius: 50%;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+    }
+    .face::after {
+        content: "";
+        position: absolute;
+        inset: 20%;
+        border-radius: 50%;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+    }
+    .back {
+        transform: rotateY(180deg);
+    }
+    :global(.is-visible) .disc {
+        animation: discflip 500ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+        animation-delay: calc(var(--discdelay) + var(--d));
+    }
+    .white .front {
+        background-color: var(--text);
+    }
+    .white .back {
+        background-color: var(--background);
+    }
+    .black .front {
+        background-color: var(--background);
+    }
+    .black .back {
+        background-color: var(--text);
+    }
+    @keyframes scopacity {
+        from {
+            scale: 0.05;
+            opacity: 0;
+        }
+        to {
+            scale: 1.00;
+            opacity: 1;
+        }
+    }
+    @keyframes discflip {
+        from {
+            scale: 0;
+            transform: rotateY(180deg);
+        }
+        to {
+            scale: 1.00;
+            transform: rotateY(0deg);
+        }
+    }
+</style>
+
+<div class="board" style={`--size: ${size}; --discdelay: ${discdelay}ms;`}>
+    {
+        cells.map((row, r) =>
+            row.map((cell, c) => 
+                <div class="cell" style={`--d: ${(r + c) * 60}ms`}>
+                    {cell !== 0 &&
+                        <div class={cell === 1 ? "disc black" : "disc white"}>
+                            <div class="face front"></div>
+                            <div class="face back"></div>
+                        </div>
+                    }
+                </div>
+            )
+        )
+    }
+</div>

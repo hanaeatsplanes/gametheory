@@ -1,6 +1,7 @@
 ---
 import '../styles/globals.css'
 import FadeIn from '../components/FadeIn.astro'
+import Board from '../components/Board.astro'
 ---
 
 <html lang="en">
@@ -18,11 +19,18 @@ import FadeIn from '../components/FadeIn.astro'
 			<FadeIn delay={80}><p>what's a mog tuah rizz</p></FadeIn>
 			<FadeIn delay={160}><p>hi</p></FadeIn>
 		</section>
+
 		<section>
 			<FadeIn><h1>othello is a fair game</h1></FadeIn>
 			<FadeIn delay={80}><p>as long as i say it is</p></FadeIn>
 			<FadeIn delay={160}><p>hiii</p></FadeIn>
+			<FadeIn>
+				<div style="max-width: 400px">
+					<Board/>
+				</div>
+			</FadeIn>
 		</section>
+
 		<section>
 			<FadeIn><h1>maybe this text is bigger</h1></FadeIn>
 			<FadeIn delay={80}><p>the possibility exists</p></FadeIn>
